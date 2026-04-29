@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>五橋アカウント 投稿ストック管理</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>五橋アカウント 投稿ストック管理</h1>
+      <p>iPhone向け・ローカル保存（localStorage）</p>
+    </header>
+
+    <nav class="tabs" aria-label="表示切り替え">
+      <button class="tab-button active" data-view="all">一覧</button>
+      <button class="tab-button" data-view="form">登録フォーム</button>
+      <button class="tab-button" data-view="unposted">未投稿一覧</button>
+      <button class="tab-button" data-view="note">note化候補</button>
+    </nav>
+
+    <main>
+      <section class="view active" id="view-all">
+        <h2>投稿ストック一覧</h2>
+        <div id="all-list" class="card-list"></div>
+      </section>
+
+      <section class="view" id="view-form">
+        <h2 id="form-title">新規登録</h2>
+        <form id="post-form" class="form-card">
+          <input type="hidden" id="post-id" />
+
+          <label>
+            種類
+            <select id="post-type" required>
+              <option value="朝ポスト">朝ポスト</option>
+              <option value="夜ポスト">夜ポスト</option>
+              <option value="リプ">リプ</option>
+              <option value="noteネタ">noteネタ</option>
+            </select>
+          </label>
+
+          <label>
+            本文
+            <textarea id="post-body" rows="4" placeholder="投稿本文を入力" required></textarea>
+          </label>
+
+          <label>
+            画像メモ
+            <input id="post-image-memo" type="text" placeholder="例：1枚目にボトル写真" />
+          </label>
+
+          <label>
+            棚
+            <input id="post-shelf" type="text" placeholder="例：純米吟醸棚" />
+          </label>
+
+          <label>
+            投稿予定日
+            <input id="post-date" type="date" />
+          </label>
+
+          <div class="checks">
+            <label class="check-item"><input id="post-done" type="checkbox" /> 投稿済み</label>
+            <label class="check-item"><input id="post-note-candidate" type="checkbox" /> note化候補</label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="primary">保存</button>
+            <button type="button" id="cancel-edit" class="secondary" hidden>編集をキャンセル</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="view" id="view-unposted">
+        <h2>未投稿一覧</h2>
+        <div id="unposted-list" class="card-list"></div>
+      </section>
+
+      <section class="view" id="view-note">
+        <h2>note化候補一覧</h2>
+        <div id="note-list" class="card-list"></div>
+      </section>
+    </main>
+
+    <template id="post-card-template">
+      <article class="post-card">
+        <div class="card-head">
+          <span class="badge type"></span>
+          <span class="badge status"></span>
+        </div>
+        <p class="body"></p>
+        <ul class="meta"></ul>
+        <div class="card-actions">
+          <button class="mini edit">編集</button>
+          <button class="mini toggle-done"></button>
+          <button class="mini delete danger">削除</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
